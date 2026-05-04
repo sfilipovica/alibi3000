@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alibi Meistars 3000 - Pro Versija</title>
+    <style>
+        /* JAUNS, SPILGTS DIZAINS (CSS) */
+        body {
+            font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, sans-serif;
+            /* Animēts un košs fons */
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            border: 3px solid #fff;
+        }
+
+        h1 {
+            color: #ff6b81;
+            margin-bottom: 5px;
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        p.subtitle {
+            color: #747d8c;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+            color: #2f3542;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #dfe4ea;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #ff6b81;
+        }
+
+        .btn-main {
+            width: 100%;
+            padding: 15px;
+            background-color: #ff6b81;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 5px 15px rgba(255, 107, 129, 0.4);
+        }
+
+        .btn-main:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 129, 0.6);
+        }
+
+        /* Kļūdas paziņojuma stili */
+        .error-msg {
+            color: #ff4757;
+            font-size: 14px;
+            margin-top: 8px;
+            display: none;
+            font-weight: bold;
+            animation: shake 0.4s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+        }
+
+        .error-msg.visible {
+            display: block;
+        }
+
+        /* Rezultāta rāmīša stili */
+        #resultContainer {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f1f2f6;
+            border: 2px dashed #7bed9f;
+            border-radius: 15px;
+            display: none;
+        }
+
+        #resultContainer.visible {
+            display: block;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Jaunā Kopēšanas poga */
+        .btn-copy {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #7bed9f;
+            color: #2f3542;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-copy:hover {
+            background-color: #2ed573;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>✨ Alibi Meistars ✨</h1>
+        <p class="subtitle">Tavs glābšanas riņķis jebkurā situācijā!</p>
+        
+        <form id="alibiForm">
+            <div class="form-group">
+                <label for="userName">Tavs vārds (obligāti):</label>
+                <input type="text" id="userName" placeholder="Kā tevi sauc?">
+                <div id="errorMsg" class="error-msg">⚠️ Hei! Tu aizmirsi ierakstīt vārdu!</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="situation">Ko tu šodien kavēsi?</label>
+                <select id="situation">
+                    <option value="skola">Skola / Universitāte 🎒</option>
+                    <option value="darbs">Darbs 💼</option>
+                    <option value="randins">Randiņš 💖</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn-main">🚀 Ģenerēt alibi!</button>
+        </form>
+
+        <div id="resultContainer">
+            <strong>Tavs nevainojamais attaisnojums:</strong>
+            <p id="alibiText" style="font-size: 18px; margin-top: 15px; font-weight: bold; color: #2f3542;"></p>
+            <!-- Jaunā funkcionalitāte: Kopēšanas poga -->
+            <button id="copyBtn" class="btn-copy">📋 Kopēt tekstu</button>
+        </div>
+    </div>
+
+    <script>
+        // JS LOĢIKA
+        
+        document.getElementById('alibiForm').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+
+            let nameInput = document.getElementById('userName').value.trim();
+            let situationInput = document.getElementById('situation').value;
+            
+            let errorMsg = document.getElementById('errorMsg');
+            let resultContainer = document.getElementById('resultContainer');
+            let alibiText = document.getElementById('alibiText');
+
+            // Validācija
+            if (nameInput === "") {
+                errorMsg.classList.add('visible'); 
+                resultContainer.classList.remove('visible'); 
+                return; 
+            } else {
+                errorMsg.classList.remove('visible'); 
+            }
+
+            // Izsaucam funkciju
+            let generatedText = createExcuse(nameInput, situationInput);
+
+            // DOM manipulācija
+            alibiText.innerText = generatedText;
+            resultContainer.classList.add('visible'); 
+            
+            // Atiestatām kopēšanas pogas tekstu, ja tiek ģenerēts jauns alibi
+            document.getElementById('copyBtn').innerText = "📋 Kopēt tekstu";
+        });
+
+        // Kopēšanas pogas loģika (Jauns!)
+        document.getElementById('copyBtn').addEventListener('click', function() {
+            let textToCopy = document.getElementById('alibiText').innerText;
+            
+            // Kopēšana starpliktuvē (Clipboard API)
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                let btn = document.getElementById('copyBtn');
+                btn.innerText = "✅ Nokopēts!";
+                btn.style.backgroundColor = "#ff7f50"; // Nomaina krāsu uz brīdi
+                
+                setTimeout(() => {
+                    btn.innerText = "📋 Kopēt tekstu";
+                    btn.style.backgroundColor = "#7bed9f"; // Atgriež sākotnējo krāsu
+                }, 2000);
+            });
+        });
+
+        // Funkcija ar papildinātiem masīviem (vairāk variantu)
+        function createExcuse(name, situation) {
+            let excuse = "";
+
+            if (situation === "skola") {
+                let schoolExcuses = [
+                    "manas mājasdarbu lapas apēda kaimiņa suns, un man nācās viņu vest pie ārsta.",
+                    "mans modinātājs izlēma pievienoties filmas 'Matrix' realitātei un nepiezvanīja.",
+                    "mani pa ceļam uz skolu aizkavēja ļoti agresīvs balodis.",
+                    "es nejauši ieslēdzos vannasistabā un man nācās rīkot pārrunas ar durvju rokturi.",
+                    "mana mugursoma nolēma pieteikt streiku, jo tajā bija pārāk daudz grāmatu."
+                ];
+                let randomIndex = Math.floor(Math.random() * schoolExcuses.length);
+                excuse = `Sveiki, esmu ${name}. Es šodien kavēšu, jo ${schoolExcuses[randomIndex]}`;
+                
+            } else if (situation === "darbs") {
+                let workExcuses = [
+                    "mans interneta vads tika pārrauts, kad vāvere to noturēja par riekstu.",
+                    "manā kafijā iekrita meteorīts, un man bija jāglābj virtuve.",
+                    "mani nolaupīja citplanētieši, bet atgrieza, jo es pārāk daudz runāju par termiņiem.",
+                    "es iekļuvu virtuālajā sastrēgumā starp Google Meet un Zoom.",
+                    "mans kaķis nomainīja datora paroli un atsakās to teikt, kamēr nedabūs tunci."
+                ];
+                let randomIndex = Math.floor(Math.random() * workExcuses.length);
+                excuse = `Cienījamā vadība, šeit ${name}. Es nevaru ierasties laikā, jo ${workExcuses[randomIndex]}`;
+                
+            } else if (situation === "randins") {
+                let dateExcuses = [
+                    "es apmaldījos savā drēbju skapī, meklējot ideālo tērpu.",
+                    "kāds burvis man uzlika lāstu, kas neļauj man iziet no mājas pirms pusdienlaika.",
+                    "mans spogulis teica, ka man vēl jāpiestrādā pie matu sakārtojuma.",
+                    "es mēģināju izglābt koku no kaķa, bet beigās koks izglāba mani.",
+                    "es iegāju nepareizajā autobusā un tagad atrodos paralēlajā visumā."
+                ];
+                let randomIndex = Math.floor(Math.random() * dateExcuses.length);
+                excuse = `Piedod, mīļais/mīļā, tas ir ${name}. Es mazliet kavēšos, jo ${dateExcuses[randomIndex]}`;
+                
+            } else {
+                excuse = "radās nezināma sistēmas kļūda, un esmu iestrēdzis laikā un telpā.";
+            }
+
+            return excuse; 
+        }
+    </script>
+</body>
+</html>
